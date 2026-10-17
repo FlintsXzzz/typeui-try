@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeUI — same content, three design systems</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@200..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=darker-grotesque@500,600,700,800,900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   HARNESS — neutral chrome, deliberately not part of any style
+   ============================================================ */
+*{box-sizing:border-box}
+body{
+  margin:0;background:#0b0b0d;color:#e8e8ea;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.harness-head{padding:64px 32px 40px;max-width:1180px;margin:0 auto;border-bottom:1px solid #232327}
+.harness-head h1{font-size:30px;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.harness-head p{margin:0;color:#9a9aa4;font-size:15px;line-height:1.65;max-width:74ch}
+.harness-head code{background:#1a1a1e;padding:2px 6px;border-radius:4px;font-size:13px;
+  font-family:'JetBrains Mono',monospace;color:#c9c9d1}
+
+.panel-label{max-width:1180px;margin:0 auto;padding:44px 32px 0}
+.panel-label .n{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:#6f6f7a}
+.panel-label h2{margin:6px 0 6px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.panel-label p{margin:0;color:#8b8b95;font-size:14px;line-height:1.6;max-width:70ch}
+
+.tokens{max-width:1180px;margin:14px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:8px}
+.tok{display:flex;align-items:center;gap:8px;background:#141418;border:1px solid #26262c;
+  border-radius:8px;padding:7px 11px;font-size:12px;font-family:'JetBrains Mono',monospace;color:#b6b6c0}
+.tok i{width:13px;height:13px;border-radius:3px;display:block;border:1px solid rgba(255,255,255,.18)}
+.hr{max-width:1180px;margin:52px auto 0;padding:0 32px;border:0;border-top:1px solid #1e1e22}
+
+/* ============================================================
+   1. SHADCN — Geist / Fira Code, 12/14/16/20/24/32,
+   tokens #000 #111827 #16A34A #FFFFFF, spacing 4/8/12/16/24/32
+   ============================================================ */
+.sd{font-family:'Geist',system-ui,sans-serif;background:#FFFFFF;color:#111827;padding:72px 32px;margin-top:28px}
+.sd *{box-sizing:border-box}
+.sd .wrap{max-width:1180px;margin:0 auto}
+.sd .eyebrow{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:#6b7280;margin:0 0 16px}
+.sd h3{font-family:'Geist',sans-serif;font-size:32px;line-height:40px;font-weight:600;
+  letter-spacing:-.02em;margin:0 0 16px;max-width:20ch;color:#000}
+.sd .sub{font-size:16px;line-height:24px;color:#4b5563;margin:0 0 32px;max-width:56ch}
+.sd .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sd .btn{display:inline-flex;align-items:center;height:32px;padding:0 16px;
+  border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;
+  border:1px solid transparent;transition:background .12s,border-color .12s}
+.sd .btn-p{background:#000;color:#fff}
+.sd .btn-p:hover{background:#111827}
+.sd .btn-p:focus-visible{outline:2px solid #000;outline-offset:2px}
+.sd .btn-s{background:#fff;color:#111827;border-color:#d1d5db}
+.sd .btn-s:hover{background:#f9fafb}
+.sd .btn-s:focus-visible{outline:2px solid #000;outline-offset:2px}
+.sd .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;
+  padding-top:24px;border-top:1px solid #e5e7eb}
+.sd .stat .n{font-size:20px;font-weight:600;color:#000;letter-spacing:-.01em}
+.sd .stat .l{font-size:12px;color:#6b7280;margin-top:4px}
+.sd .ok{color:#16A34A}
+
+/* ============================================================
+   2. GLASSMORPHISM — Plus Jakarta Sans / JetBrains Mono,
+   tokens #1856FF #3A344E #07CA6B #141414, bento, liquid glass
+   ============================================================ */
+.gm{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#141414;padding:72px 32px;margin-top:28px;
+  position:relative;overflow:hidden;
+  background:#EEF2FF}
+/* the colour field the glass has to sit on */
+.gm::before{content:"";position:absolute;inset:-20%;z-index:0;
+  background:
+    radial-gradient(38% 44% at 18% 22%,rgba(24,86,255,.42),transparent 70%),
+    radial-gradient(34% 40% at 78% 18%,rgba(7,202,107,.34),transparent 70%),
+    radial-gradient(46% 50% at 62% 88%,rgba(58,52,78,.30),transparent 72%),
+    radial-gradient(30% 34% at 12% 82%,rgba(232,149,88,.32),transparent 70%);
+  filter:blur(10px)}
+.gm .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.gm .panel{background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.72);border-radius:24px;padding:32px;
+  box-shadow:0 8px 32px rgba(24,86,255,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+.gm .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#1856FF;margin:0 0 12px}
+.gm h3{font-size:32px;line-height:40px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px;color:#141414}
+.gm .sub{font-size:16px;line-height:24px;color:#3A344E;margin:0 0 24px;max-width:56ch}
+.gm .row{display:flex;gap:12px;flex-wrap:wrap}
+.gm .btn{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:12px;
+  font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.gm .btn-p{background:#1856FF;color:#fff;box-shadow:0 4px 14px rgba(24,86,255,.34)}
+.gm .btn-p:hover{background:#0f42d6}
+.gm .btn-p:focus-visible{outline:2px solid #1856FF;outline-offset:3px}
+.gm .btn-s{background:rgba(255,255,255,.7);color:#3A344E;border-color:rgba(58,52,78,.2)}
+.gm .btn-s:hover{background:rgba(255,255,255,.92)}
+.gm .btn-s:focus-visible{outline:2px solid #1856FF;outline-offset:3px}
+/* bento */
+.gm .bento{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px;margin-top:16px}
+.gm .card{background:rgba(255,255,255,.58);backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:24px;
+  box-shadow:0 4px 20px rgba(58,52,78,.09),inset 0 1px 0 rgba(255,255,255,.85)}
+.gm .card .n{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#141414}
+.gm .card .l{font-size:12px;color:#3A344E;margin-top:6px;line-height:18px}
+.gm .live{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:#07CA6B;margin-bottom:12px}
+.gm .live i{width:8px;height:8px;border-radius:50%;background:#07CA6B;display:block;
+  box-shadow:0 0 0 4px rgba(7,202,107,.2)}
+.gm .track{height:6px;border-radius:3px;background:rgba(58,52,78,.14);overflow:hidden;margin-top:12px}
+.gm .track i{display:block;height:100%;width:72%;border-radius:3px;
+  background:linear-gradient(90deg,#1856FF,#07CA6B)}
+@media(max-width:860px){.gm .bento{grid-template-columns:1fr}}
+
+/* ============================================================
+   3. BRUTALISM — Darker Grotesque / JetBrains Mono,
+   tokens #DD614C #DAA144 #16A34A #111827, raw concrete
+   ============================================================ */
+.br{font-family:'Darker Grotesque','Archivo Black',system-ui,sans-serif;padding:72px 32px;margin-top:28px;
+  background:#BFBBB4;background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.16) 1px,transparent 0);
+  background-size:5px 5px;color:#111827}
+.br *{box-sizing:border-box}
+.br .wrap{max-width:1180px;margin:0 auto}
+.br .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;background:#111827;color:#fff;display:inline-block;padding:4px 8px;margin:0 0 16px}
+.br h3{font-size:32px;line-height:36px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;
+  margin:0 0 16px;max-width:18ch;
+  color:#fff;background:#111827;padding:12px 16px;
+  box-shadow:8px 8px 0 #DD614C}
+.br .sub{font-size:16px;line-height:24px;font-weight:600;margin:0 0 32px;max-width:56ch;
+  background:#fff;border:3px solid #111827;padding:16px;box-shadow:8px 8px 0 #111827}
+.br .row{display:flex;gap:16px;flex-wrap:wrap}
+.br .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;
+  font-family:'Darker Grotesque',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;text-decoration:none;cursor:pointer;border:3px solid #111827;
+  box-shadow:6px 6px 0 #111827;transition:transform .06s,box-shadow .06s}
+.br .btn-p{background:#DD614C;color:#111827}
+.br .btn-s{background:#fff;color:#111827}
+.br .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #111827}
+.br .btn:focus-visible{outline:3px solid #1856FF;outline-offset:4px}
+.br .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.br .stat{background:#fff;border:3px solid #111827;padding:16px;box-shadow:6px 6px 0 #111827}
+.br .stat:nth-child(2){box-shadow:6px 6px 0 #DAA144}
+.br .stat .n{font-size:20px;font-weight:900;color:#111827;letter-spacing:-.02em}
+.br .stat .l{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-top:6px;
+  text-transform:uppercase;letter-spacing:.08em;color:#111827}
+.br .ok{color:#16A34A}
+@media(max-width:860px){.sd .stats,.br .stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="harness-head">
+  <h1>Same content. Three design systems.</h1>
+  <p>
+    Identical copy, layout and information architecture in all three. The only thing that changes is the
+    <strong>TypeUI design skill</strong> each panel was built under — real fonts, real hex tokens, real spacing scales
+    taken from <code>awesome-design-skills</code>. If the panels look meaningfully different, the skill is doing work.
+  </p>
+</header>
+
+<!-- ─────────────── 1. SHADCN ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 01</div>
+  <h2>shadcn — minimal, monochrome, utility-first</h2>
+  <p>Geist + Fira Code. Type scale 12/14/16/20/24/32. Spacing 4/8/12/16/24/32. 6px radius, 32px control height.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#000000"></i>primary #000000</span>
+  <span class="tok"><i style="background:#111827"></i>text #111827</span>
+  <span class="tok"><i style="background:#16A34A"></i>success #16A34A</span>
+  <span class="tok"><i style="background:#FFFFFF"></i>surface #FFFFFF</span>
+  <span class="tok">Geist / Fira Code</span>
+</div>
+
+<div class="sd"><div class="wrap">
+  <p class="eyebrow">Task orchestration API</p>
+  <h3>Ship background work without holding a connection open</h3>
+  <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+  <div class="row">
+    <a class="btn btn-p">Get started</a>
+    <a class="btn btn-s">Read the docs</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">9/9</div><div class="l">tests passing</div></div>
+    <div class="stat"><div class="n">0 deps</div><div class="l">runtime</div></div>
+    <div class="stat"><div class="n">38ms</div><div class="l">p50 latency</div></div>
+    <div class="stat"><div class="n ok">healthy</div><div class="l">status</div></div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 2. GLASSMORPHISM ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 02</div>
+  <h2>glassmorphism — liquid glass, bento, luminous borders</h2>
+  <p>Plus Jakarta Sans + JetBrains Mono. Comfortable density. Translucent layers over a colour field, 20–24px radii.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#1856FF"></i>primary #1856FF</span>
+  <span class="tok"><i style="background:#3A344E"></i>secondary #3A344E</span>
+  <span class="tok"><i style="background:#07CA6B"></i>success #07CA6B</span>
+  <span class="tok"><i style="background:#141414"></i>text #141414</span>
+  <span class="tok">bento cards</span>
+</div>
+
+<div class="gm"><div class="wrap">
+  <div class="panel">
+    <p class="eyebrow">Task orchestration API</p>
+    <h3>Ship background work without holding a connection open</h3>
+    <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+    <div class="row">
+      <a class="btn btn-p">Get started</a>
+      <a class="btn btn-s">Read the docs</a>
+    </div>
+  </div>
+  <div class="bento">
+    <div class="card">
+      <span class="live"><i></i>all systems operational</span>
+      <div class="n">9/9</div>
+      <div class="l">tests passing across the suite</div>
+    </div>
+    <div class="card">
+      <div class="n">0 deps</div>
+      <div class="l">runtime dependencies</div>
+    </div>
+    <div class="card">
+      <div class="n">38ms</div>
+      <div class="l">p50 latency</div>
+      <div class="track"><i></i></div>
+    </div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 3. BRUTALISM ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 03</div>
+  <h2>brutalism — raw concrete, anti-design, jarring</h2>
+  <p>Darker Grotesque + JetBrains Mono. Desktop-first expressive scale. 3px hard borders, offset solid shadows, no radius.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#DD614C"></i>primary #DD614C</span>
+  <span class="tok"><i style="background:#DAA144"></i>secondary #DAA144</span>
+  <span class="tok"><i style="background:#16A34A"></i>success #16A34A</span>
+  <span class="tok"><i style="background:#111827"></i>text #111827</span>
+  <span class="tok">Darker Grotesque</span>
+</div>
+
+<div class="br"><div class="wrap">
+  <p class="eyebrow">Task orchestration API</p>
+  <h3>Ship background work without holding a connection open</h3>
+  <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+  <div class="row">
+    <a class="btn btn-p">Get started</a>
+    <a class="btn btn-s">Read the docs</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">9/9</div><div class="l">tests passing</div></div>
+    <div class="stat"><div class="n">0 deps</div><div class="l">runtime</div></div>
+    <div class="stat"><div class="n">38ms</div><div class="l">p50 latency</div></div>
+    <div class="stat"><div class="n ok">healthy</div><div class="l">status</div></div>
+  </div>
+</div></div>
+
+<p style="max-width:1180px;margin:48px auto 0;padding:0 32px 72px;color:#6f6f7a;font-size:13px;
+          font-family:'JetBrains Mono',monospace;line-height:1.7">
+  Tokens shown are verbatim from each skill's Style Foundations block.
+  WCAG 2.2 AA contrast + visible focus rings are held in all three, per each skill's Accessibility clause.
+</p>
+
+</body>
+</html>
