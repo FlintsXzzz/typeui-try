@@ -1,0 +1,40 @@
+/* ============================================================
+   3. BRUTALISM — Darker Grotesque / JetBrains Mono,
+   tokens #DD614C #DAA144 #16A34A #111827, raw concrete
+   ============================================================ */
+.br{font-family:'Darker Grotesque','Archivo Black',system-ui,sans-serif;padding:72px 32px;margin-top:28px;
+  background:#BFBBB4;background-image:radial-gradient(circle at 1px 1px,rgba(0,0,0,.16) 1px,transparent 0);
+  background-size:5px 5px;color:#111827}
+.br *{box-sizing:border-box}
+.br .wrap{max-width:1180px;margin:0 auto}
+.br .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;background:#111827;color:#fff;display:inline-block;padding:4px 8px;margin:0 0 16px}
+.br h3{font-size:32px;line-height:36px;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;
+  margin:0 0 16px;max-width:18ch;
+  color:#fff;background:#111827;padding:12px 16px;
+  box-shadow:8px 8px 0 #DD614C}
+.br .sub{font-size:16px;line-height:24px;font-weight:600;margin:0 0 32px;max-width:56ch;
+  background:#fff;border:3px solid #111827;padding:16px;box-shadow:8px 8px 0 #111827}
+.br .row{display:flex;gap:16px;flex-wrap:wrap}
+.br .btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;
+  font-family:'Darker Grotesque',sans-serif;font-size:14px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;text-decoration:none;cursor:pointer;border:3px solid #111827;
+  box-shadow:6px 6px 0 #111827;transition:transform .06s,box-shadow .06s}
+.br .btn-p{background:#DD614C;color:#111827}
+.br .btn-s{background:#fff;color:#111827}
+.br .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 #111827}
+.br .btn:focus-visible{outline:3px solid #0F3FD6;outline-offset:4px}
+.br .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.br .stat{background:#fff;border:3px solid #111827;padding:16px;box-shadow:6px 6px 0 #111827}
+.br .stat:nth-child(2){box-shadow:6px 6px 0 #DAA144}
+.br .stat .n{font-size:20px;font-weight:900;color:#111827;letter-spacing:-.02em}
+.br .stat .l{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;margin-top:6px;
+  text-transform:uppercase;letter-spacing:.08em;color:#111827}
+.br .ok{color:#16A34A}
+
+@media (prefers-reduced-motion: reduce){
+  .br .btn{transition:none}
+  .br .btn:hover{transform:none}
+}
+
+@media(max-width:860px){.br .stats{grid-template-columns:repeat(2,1fr)}}

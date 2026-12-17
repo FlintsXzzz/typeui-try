@@ -1,0 +1,92 @@
+/* ============================================================
+   4. NEUMORPHISM / SOFT UI — Geist / JetBrains Mono
+   Tokens (all text colours verified against the surface):
+     surface  #E3E6EE  (shared background of panel + elements)
+     text     #25283B  11.6:1 on surface
+     secondary#454B63  6.9:1  on surface
+     primary  #4338CA  6.3:1  on surface · white on primary 7.9:1
+     success  #137333  4.8:1  on surface
+     shadow-dark #B8C0D4 · shadow-light #FFFFFF (decorative only)
+   Type scale 12/15/16/24/36 · spacing 8/12/16/20/24/32
+   Radii: 999px pills, 24px cards · Depth: paired shadows
+   (light top-left / dark bottom-right); pressed = inset shadows.
+   The primary button is the sole chromatic exception — a filled
+   accent — so the first action scans instantly; everything else
+   shares the one surface colour.
+   ============================================================ */
+.nm{
+  --nm-surface:#E3E6EE;
+  --nm-text:#25283B;
+  --nm-secondary:#454B63;
+  --nm-primary:#4338CA;
+  --nm-primary-dark:#3730A3;
+  --nm-success:#137333;
+  --nm-shadow-dark:#B8C0D4;
+  --nm-shadow-light:#FFFFFF;
+  --nm-out:7px 7px 14px var(--nm-shadow-dark),-7px -7px 14px var(--nm-shadow-light);
+  --nm-out-lg:10px 10px 20px var(--nm-shadow-dark),-10px -10px 20px var(--nm-shadow-light);
+  --nm-in:inset 5px 5px 10px rgba(163,175,200,.55),inset -5px -5px 10px rgba(255,255,255,.9);
+  font-family:'Geist',system-ui,sans-serif;
+  background:var(--nm-surface);
+  color:var(--nm-text);
+  padding:72px 32px;
+  margin-top:28px;
+}
+.nm *{box-sizing:border-box}
+.nm .wrap{max-width:1180px;margin:0 auto}
+/* eyebrow sits in a pressed well in the surface */
+.nm .eyebrow{display:inline-block;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--nm-primary);
+  background:var(--nm-surface);border-radius:999px;
+  padding:8px 16px;margin:0 0 20px;box-shadow:var(--nm-in)}
+.nm h3{font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;
+  margin:0 0 16px;max-width:22ch;color:var(--nm-text)}
+.nm .sub{font-size:16px;line-height:26px;color:var(--nm-secondary);
+  margin:0 0 32px;max-width:56ch}
+.nm .row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.nm .btn{display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 28px;border-radius:999px;border:0;
+  font-family:'Geist',system-ui,sans-serif;font-size:15px;font-weight:600;
+  letter-spacing:.01em;text-decoration:none;cursor:pointer;
+  transition:box-shadow .18s ease,background .18s ease,transform .18s ease}
+/* primary: filled accent, still carrying a paired soft shadow */
+.nm .btn-p{background:var(--nm-primary);color:#fff;
+  box-shadow:8px 8px 16px rgba(67,56,202,.35),-6px -6px 12px rgba(255,255,255,.85),
+    inset 0 1px 0 rgba(255,255,255,.28)}
+.nm .btn-p:hover{background:var(--nm-primary-dark)}
+/* secondary: extruded from the shared surface */
+.nm .btn-s{background:var(--nm-surface);color:var(--nm-text);box-shadow:var(--nm-out)}
+.nm .btn-s:hover{box-shadow:var(--nm-out-lg)}
+.nm .btn:hover{transform:translateY(-1px)}
+.nm .btn:active{transform:translateY(1px)}
+.nm .btn-p:active{background:var(--nm-primary-dark);
+  box-shadow:inset 6px 6px 12px rgba(27,22,84,.45),inset -6px -6px 12px rgba(255,255,255,.18)}
+.nm .btn-s:active{box-shadow:var(--nm-in)}
+.nm .btn:focus-visible{outline:3px solid var(--nm-primary);outline-offset:4px}
+/* stats: extruded cards on the same surface */
+.nm .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
+.nm .stat{background:var(--nm-surface);border-radius:24px;padding:20px;
+  box-shadow:var(--nm-out)}
+.nm .stat .n{font-size:24px;line-height:30px;font-weight:700;
+  letter-spacing:-.01em;color:var(--nm-text)}
+.nm .stat .l{font-family:'JetBrains Mono',monospace;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--nm-secondary);margin-top:6px}
+.nm .ok{display:inline-flex;align-items:center;gap:9px;color:var(--nm-success)}
+.nm .ok::before{content:"";width:9px;height:9px;border-radius:50%;
+  background:var(--nm-success);box-shadow:0 0 0 4px rgba(19,115,51,.16)}
+
+@media(max-width:860px){
+  .nm .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  .nm{padding:48px 20px}
+  .nm h3{font-size:29px;line-height:36px}
+  .nm .row{gap:14px}
+  .nm .btn{flex:1 1 100%}
+  .nm .stats{gap:18px;margin-top:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nm .btn{transition:none}
+  .nm .btn:hover,.nm .btn:active{transform:none}
+}

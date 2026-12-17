@@ -1,0 +1,97 @@
+/* ============================================================
+   5. EDITORIAL — print feature spread translated to web
+   Fonts: Darker Grotesque (display) / Plus Jakarta Sans (body)
+          / JetBrains Mono (folios & index labels) — all already
+          linked in index.html; no new dependencies.
+   Tokens: paper #F7F2EA · ink #1A1712 · accent #9C2B12
+           muted #575046 · success #14632F · tint #EFE7D8
+           hairline #C9BBA3 (decorative rules only, never text)
+   Type scale: 12 (folio) / 13 (label) / 17 (standfirst) /
+               21 (stat value) / 44–72 (headline, clamp)
+   Spacing: 8px base — 8 / 16 / 24 / 40 / 64 / 96
+   Signature: double rules, drop cap, numbered contents index,
+              sharp corners, generous whitespace, asymmetric cols.
+   ============================================================ */
+.ed{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#F7F2EA;color:#1A1712;
+  padding:72px 32px 64px;margin-top:28px;position:relative;overflow:hidden;
+  border-top:1px solid #1A1712}
+.ed *{box-sizing:border-box}
+.ed ::selection{background:#9C2B12;color:#F7F2EA}
+
+/* double rule closing the foot of the spread, echoing the top rule */
+.ed::after{content:"";display:block;max-width:1180px;height:5px;margin:56px auto 0;
+  border-top:3px solid #1A1712;border-bottom:1px solid #1A1712}
+.ed .wrap{max-width:1180px;margin:0 auto}
+
+/* ── masthead / folio strip ──────────────────────────────── */
+.ed .masthead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;
+  padding-bottom:14px;margin-bottom:44px;
+  border-bottom:4px solid #1A1712;box-shadow:0 5px 0 -3px #1A1712}
+.ed .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:#9C2B12;margin:0}
+.ed .eyebrow::before{content:"§";margin-right:10px;color:#1A1712}
+.ed .folio{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:#575046;white-space:nowrap}
+
+/* ── feature spread: headline | standfirst, asymmetric ───── */
+.ed .feature{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);
+  column-gap:56px;align-items:start}
+.ed h3{font-family:'Darker Grotesque',sans-serif;font-size:clamp(44px,6.2vw,72px);
+  line-height:.98;font-weight:800;letter-spacing:-.015em;color:#1A1712;
+  margin:0;max-width:11ch;text-wrap:balance}
+.ed .side{padding-top:14px;border-top:1px solid #1A1712}
+.ed .sub{font-size:17px;line-height:1.65;color:#3E382E;margin:0 0 32px;max-width:34ch}
+.ed .sub::first-letter{font-family:'Darker Grotesque',sans-serif;font-weight:900;
+  font-size:3.35em;line-height:.78;float:left;padding:6px 10px 0 0;color:#9C2B12}
+.ed .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ── buttons: sharp-cornered, print-like ─────────────────── */
+.ed .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;
+  font-size:14px;font-weight:700;letter-spacing:.02em;text-decoration:none;cursor:pointer;
+  border-radius:0;border:1px solid #1A1712;
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.ed .btn-p{background:#1A1712;color:#F7F2EA}
+.ed .btn-p:hover{background:#9C2B12;border-color:#9C2B12}
+.ed .btn-s{background:transparent;color:#1A1712}
+.ed .btn-s:hover{background:#EFE7D8;text-decoration:underline;text-underline-offset:4px}
+.ed .btn:focus-visible{outline:3px solid #9C2B12;outline-offset:3px}
+.ed .btn:active{transform:translateY(1px)}
+
+/* ── stats as a numbered contents index ──────────────────── */
+.ed .stats{list-style:none;margin:56px 0 0;padding:0;
+  border-top:1px solid #1A1712}
+.ed .stat{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:baseline;
+  column-gap:24px;padding:18px 0 16px;border-bottom:1px solid #C9BBA3}
+.ed .stat .idx{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:.14em;color:#9C2B12}
+.ed .stat .n{font-family:'Darker Grotesque',sans-serif;font-size:28px;line-height:1;
+  font-weight:800;letter-spacing:-.01em;color:#1A1712;font-variant-numeric:tabular-nums}
+.ed .stat .l{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#575046;text-align:right}
+.ed .stat .ok{color:#14632F}
+.ed .stat .ok::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+  background:#14632F;margin-right:10px;vertical-align:1px}
+
+/* ── narrow screens ──────────────────────────────────────── */
+@media (max-width:760px){
+  .ed{padding:48px 20px 40px}
+  .ed .feature{grid-template-columns:1fr}
+  .ed .side{border-top:0;padding-top:0;margin-top:28px}
+  .ed .sub{max-width:52ch}
+  .ed .stat{grid-template-columns:44px minmax(0,1fr) auto;column-gap:16px}
+  .ed .stat .n{font-size:24px}
+}
+@media (max-width:440px){
+  .ed .masthead{flex-wrap:wrap;gap:6px}
+  .ed h3{font-size:clamp(38px,11vw,44px)}
+  .ed .row{flex-direction:column;align-items:stretch}
+  .ed .btn{justify-content:center}
+  .ed .stat{grid-template-columns:36px minmax(0,1fr);grid-template-rows:auto auto}
+  .ed .stat .idx{grid-row:1}
+  .ed .stat .n{grid-row:1}
+  .ed .stat .l{grid-column:2;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  .ed .btn{transition:none}
+  .ed .btn:active{transform:none}
+}

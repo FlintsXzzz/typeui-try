@@ -1,0 +1,9 @@
+{
+  "name": "typeui-try",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "bash scripts/serve.sh",
+    "serve": "bash scripts/serve.sh"
+  }
+}

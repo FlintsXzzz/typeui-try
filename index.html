@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeUI — same content, five design systems</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0b0d'/><text x='16' y='23' font-family='monospace' font-size='18' fill='%23e8e8ea' text-anchor='middle'>T</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800;900&family=Geist:wght@100..900&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@200..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/harness.css">
+<link rel="stylesheet" href="css/themes/shadcn.css">
+<link rel="stylesheet" href="css/themes/glassmorphism.css">
+<link rel="stylesheet" href="css/themes/brutalism.css">
+<link rel="stylesheet" href="css/themes/neumorphism.css">
+<link rel="stylesheet" href="css/themes/editorial.css">
+
+<style>
+.theme-filter{max-width:1180px;margin:18px auto 0;padding:0 32px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.theme-filter[hidden]{display:none}
+.theme-filter__inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:10px 12px;background:#121216;border:1px solid #26262c;border-radius:10px}
+.theme-filter__label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:#8b8b95;padding:0 4px 0 2px}
+.theme-filter__buttons{display:flex;flex-wrap:wrap;gap:6px}
+.theme-filter__btn{appearance:none;background:#1a1a1f;color:#c9c9d1;border:1px solid #2e2e36;
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;line-height:1.1;
+  cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.theme-filter__btn:hover{background:#23232a;border-color:#3a3a44;color:#e8e8ea}
+.theme-filter__btn[aria-pressed="true"]{background:#e8e8ea;border-color:#e8e8ea;color:#0b0b0d;font-weight:600}
+.theme-filter__btn:focus-visible{outline:2px solid #e8e8ea;outline-offset:2px}
+.theme-filter__status{margin:0 0 0 auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8b8b95}
+@media (max-width:640px){
+  .theme-filter{padding:0 20px}
+  .theme-filter__status{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .theme-filter__btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="harness-head">
+  <h1>Same content. Five design systems.</h1>
+  <p>
+    Identical copy, layout and information architecture in all five. The only thing that changes is the
+    <strong>TypeUI design skill</strong> each panel was built under — real fonts, real hex tokens, real spacing scales
+    taken from <code>awesome-design-skills</code>. If the panels look meaningfully different, the skill is doing work.
+  </p>
+</header>
+
+<div class="theme-filter" data-theme-filter-bar hidden>
+  <div class="theme-filter__inner">
+    <span class="theme-filter__label" id="theme-filter-label">Design system</span>
+    <div class="theme-filter__buttons" role="toolbar"
+         aria-labelledby="theme-filter-label" data-theme-buttons></div>
+    <p class="theme-filter__status" role="status" aria-live="polite"
+       aria-atomic="true" data-theme-status></p>
+  </div>
+</div>
+
+<main>
+
+<!-- ─────────────── 1. SHADCN ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 01</div>
+  <h2 id="panel-sd-label">shadcn — minimal, monochrome, utility-first</h2>
+  <p>Geist + Fira Code. Type scale 12/14/16/20/24/32. Spacing 4/8/12/16/24/32. 6px radius, 32px control height.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#000000"></i>primary #000000</span>
+  <span class="tok"><i style="background:#111827"></i>text #111827</span>
+  <span class="tok"><i style="background:#16A34A"></i>success #16A34A</span>
+  <span class="tok"><i style="background:#FFFFFF"></i>surface #FFFFFF</span>
+  <span class="tok">Geist / Fira Code</span>
+</div>
+
+<div class="sd" role="region" aria-labelledby="panel-sd-label"><div class="wrap">
+  <p class="eyebrow">Task orchestration API</p>
+  <h3>Ship background work without holding a connection open</h3>
+  <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+  <div class="row">
+    <a class="btn btn-p" href="#">Get started</a>
+    <a class="btn btn-s" href="#">Read the docs</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">16/16</div><div class="l">tests passing</div></div>
+    <div class="stat"><div class="n">0 deps</div><div class="l">runtime</div></div>
+    <div class="stat"><div class="n">110ms</div><div class="l">suite duration</div></div>
+    <div class="stat"><div class="n ok">healthy</div><div class="l">status</div></div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 2. GLASSMORPHISM ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 02</div>
+  <h2 id="panel-gm-label">glassmorphism — liquid glass, bento, luminous borders</h2>
+  <p>Plus Jakarta Sans + JetBrains Mono. Comfortable density. Translucent layers over a colour field, 20–24px radii.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#1856FF"></i>primary #1856FF</span>
+  <span class="tok"><i style="background:#3A344E"></i>secondary #3A344E</span>
+  <span class="tok"><i style="background:#07CA6B"></i>success #07CA6B</span>
+  <span class="tok"><i style="background:#141414"></i>text #141414</span>
+  <span class="tok">bento cards</span>
+</div>
+
+<div class="gm" role="region" aria-labelledby="panel-gm-label"><div class="wrap">
+  <div class="panel">
+    <div class="panel-copy">
+      <p class="eyebrow">Task orchestration API</p>
+      <h3>Ship background work without holding a connection open</h3>
+      <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+      <div class="row">
+        <a class="btn btn-p" href="#">Get started</a>
+        <a class="btn btn-s" href="#">Read the docs</a>
+      </div>
+    </div>
+    <div class="orb" aria-hidden="true"><span class="orb-ring"></span></div>
+  </div>
+  <div class="bento">
+    <div class="card card--wide">
+      <div class="n">16/16</div>
+      <div class="l">tests passing across the suite</div>
+      <span class="live"><i aria-hidden="true"></i>healthy · all systems operational</span>
+    </div>
+    <div class="card">
+      <div class="n">0 deps</div>
+      <div class="l">runtime dependencies</div>
+    </div>
+    <div class="card card--metric">
+      <div class="n">110ms</div>
+      <div class="l">suite duration</div>
+      <div class="track" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 3. BRUTALISM ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 03</div>
+  <h2 id="panel-br-label">brutalism — raw concrete, anti-design, jarring</h2>
+  <p>Darker Grotesque + JetBrains Mono. Desktop-first expressive scale. 3px hard borders, offset solid shadows, no radius.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#DD614C"></i>primary #DD614C</span>
+  <span class="tok"><i style="background:#DAA144"></i>secondary #DAA144</span>
+  <span class="tok"><i style="background:#16A34A"></i>success #16A34A</span>
+  <span class="tok"><i style="background:#111827"></i>text #111827</span>
+  <span class="tok">Darker Grotesque</span>
+</div>
+
+<div class="br" role="region" aria-labelledby="panel-br-label"><div class="wrap">
+  <p class="eyebrow">Task orchestration API</p>
+  <h3>Ship background work without holding a connection open</h3>
+  <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+  <div class="row">
+    <a class="btn btn-p" href="#">Get started</a>
+    <a class="btn btn-s" href="#">Read the docs</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">16/16</div><div class="l">tests passing</div></div>
+    <div class="stat"><div class="n">0 deps</div><div class="l">runtime</div></div>
+    <div class="stat"><div class="n">110ms</div><div class="l">suite duration</div></div>
+    <div class="stat"><div class="n ok">healthy</div><div class="l">status</div></div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 4. NEUMORPHISM ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 04</div>
+  <h2 id="panel-nm-label">neumorphism — soft UI, extruded surfaces</h2>
+  <p>Geist + JetBrains Mono. Type scale 12/15/16/24/36. One surface colour shared by panel and elements — depth comes only from paired light/dark shadows, pressed states invert them.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#4338CA"></i>primary #4338CA</span>
+  <span class="tok"><i style="background:#25283B"></i>text #25283B</span>
+  <span class="tok"><i style="background:#137333"></i>success #137333</span>
+  <span class="tok"><i style="background:#E3E6EE"></i>surface #E3E6EE</span>
+  <span class="tok">Geist / JetBrains Mono</span>
+</div>
+
+<div class="nm" role="region" aria-labelledby="panel-nm-label"><div class="wrap">
+  <p class="eyebrow">Task orchestration API</p>
+  <h3>Ship background work without holding a connection open</h3>
+  <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+  <div class="row">
+    <a class="btn btn-p" href="#">Get started</a>
+    <a class="btn btn-s" href="#">Read the docs</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">16/16</div><div class="l">tests passing</div></div>
+    <div class="stat"><div class="n">0 deps</div><div class="l">runtime</div></div>
+    <div class="stat"><div class="n">110ms</div><div class="l">suite duration</div></div>
+    <div class="stat"><div class="n ok">healthy</div><div class="l">status</div></div>
+  </div>
+</div></div>
+
+<hr class="hr">
+
+<!-- ─────────────── 5. EDITORIAL ─────────────── -->
+<section class="panel-label">
+  <div class="n">Panel 05</div>
+  <h2 id="panel-ed-label">editorial — print feature spread, hairline rules &amp; drop cap</h2>
+  <p>Darker Grotesque display + Plus Jakarta Sans body + JetBrains Mono folios. Type scale 12/17/21/44–72. Double rules, asymmetric headline/standfirst columns, stats set as a numbered contents index.</p>
+</section>
+<div class="tokens">
+  <span class="tok"><i style="background:#9C2B12"></i>accent #9C2B12</span>
+  <span class="tok"><i style="background:#1A1712"></i>ink #1A1712</span>
+  <span class="tok"><i style="background:#F7F2EA"></i>paper #F7F2EA</span>
+  <span class="tok"><i style="background:#14632F"></i>success #14632F</span>
+  <span class="tok">Darker Grotesque / Plus Jakarta Sans / JetBrains Mono</span>
+</div>
+
+<div class="ed" role="region" aria-labelledby="panel-ed-label"><div class="wrap">
+  <div class="masthead">
+    <p class="eyebrow">Task orchestration API</p>
+    <span class="folio" aria-hidden="true">№ 05</span>
+  </div>
+  <div class="feature">
+    <h3>Ship background work without holding a connection open</h3>
+    <div class="side">
+      <p class="sub">Create a task, poll a status, get a result. No queues to provision, no workers to babysit.</p>
+      <div class="row">
+        <a class="btn btn-p" href="#">Get started</a>
+        <a class="btn btn-s" href="#">Read the docs</a>
+      </div>
+    </div>
+  </div>
+  <ol class="stats">
+    <li class="stat"><span class="idx" aria-hidden="true">01</span><span class="n">16/16</span><span class="l">tests passing</span></li>
+    <li class="stat"><span class="idx" aria-hidden="true">02</span><span class="n">0 deps</span><span class="l">runtime</span></li>
+    <li class="stat"><span class="idx" aria-hidden="true">03</span><span class="n">110ms</span><span class="l">suite duration</span></li>
+    <li class="stat"><span class="idx" aria-hidden="true">04</span><span class="n ok">healthy</span><span class="l">status</span></li>
+  </ol>
+</div></div>
+
+</main>
+
+<footer style="max-width:1180px;margin:48px auto 0;padding:0 32px 72px;color:#8b8b95;font-size:13px;
+          font-family:'JetBrains Mono',monospace;line-height:1.7">
+  Tokens shown are verbatim from each skill's Style Foundations block.
+  WCAG 2.2 AA contrast + visible focus rings are held in every panel, per each skill's Accessibility clause.
+</footer>
+
+<script defer src="js/theme-toggle.js"></script>
+</body>
+</html>

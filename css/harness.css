@@ -1,0 +1,26 @@
+/* ============================================================
+   HARNESS — neutral chrome, deliberately not part of any style
+   ============================================================ */
+*{box-sizing:border-box}
+body{
+  margin:0;background:#0b0b0d;color:#e8e8ea;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.harness-head{padding:64px 32px 40px;max-width:1180px;margin:0 auto;border-bottom:1px solid #232327}
+.harness-head h1{font-size:30px;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.harness-head p{margin:0;color:#9a9aa4;font-size:15px;line-height:1.65;max-width:74ch}
+.harness-head code{background:#1a1a1e;padding:2px 6px;border-radius:4px;font-size:13px;
+  font-family:'JetBrains Mono',monospace;color:#c9c9d1}
+
+.panel-label{max-width:1180px;margin:0 auto;padding:44px 32px 0}
+.panel-label .n{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;color:#8b8b95}
+.panel-label h2{margin:6px 0 6px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.panel-label p{margin:0;color:#8b8b95;font-size:14px;line-height:1.6;max-width:70ch}
+
+.tokens{max-width:1180px;margin:14px auto 0;padding:0 32px;display:flex;flex-wrap:wrap;gap:8px}
+.tok{display:flex;align-items:center;gap:8px;background:#141418;border:1px solid #26262c;
+  border-radius:8px;padding:7px 11px;font-size:12px;font-family:'JetBrains Mono',monospace;color:#b6b6c0}
+.tok i{width:13px;height:13px;border-radius:3px;display:block;border:1px solid rgba(255,255,255,.18)}
+.hr{max-width:1180px;margin:52px auto 0;padding:0 32px;border:0;border-top:1px solid #1e1e22}

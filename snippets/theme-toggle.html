@@ -1,0 +1,51 @@
+<!--
+  ============================================================
+  THEME FILTER / DESIGN-SYSTEM ISOLATOR
+  ============================================================
+  1. Paste the <div class="theme-filter"> block below immediately
+     after the closing </header> in index.html.
+  2. Paste the <style> block into <head> (every selector is scoped
+     to .theme-filter, so it cannot leak into the panels).
+  3. Add once, before </body>:
+       <script defer src="js/theme-toggle.js"></script>
+  No edits to css/harness.css are needed.
+  With JS disabled the control stays hidden (the `hidden`
+  attribute) and every panel remains visible.
+  Panels are discovered from .panel-label groups, so .nm, .ed or
+  any future design system is picked up automatically.
+  ============================================================
+-->
+
+<style>
+.theme-filter{max-width:1180px;margin:18px auto 0;padding:0 32px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.theme-filter[hidden]{display:none}
+.theme-filter__inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;
+  padding:10px 12px;background:#121216;border:1px solid #26262c;border-radius:10px}
+.theme-filter__label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:#8b8b95;padding:0 4px 0 2px}
+.theme-filter__buttons{display:flex;flex-wrap:wrap;gap:6px}
+.theme-filter__btn{appearance:none;background:#1a1a1f;color:#c9c9d1;border:1px solid #2e2e36;
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;line-height:1.1;
+  cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.theme-filter__btn:hover{background:#23232a;border-color:#3a3a44;color:#e8e8ea}
+.theme-filter__btn[aria-pressed="true"]{background:#e8e8ea;border-color:#e8e8ea;color:#0b0b0d;font-weight:600}
+.theme-filter__btn:focus-visible{outline:2px solid #e8e8ea;outline-offset:2px}
+.theme-filter__status{margin:0 0 0 auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#8b8b95}
+@media (max-width:640px){
+  .theme-filter{padding:0 20px}
+  .theme-filter__status{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .theme-filter__btn{transition:none}
+}
+</style>
+
+<div class="theme-filter" data-theme-filter-bar hidden>
+  <div class="theme-filter__inner">
+    <span class="theme-filter__label" id="theme-filter-label">Design system</span>
+    <div class="theme-filter__buttons" role="toolbar"
+         aria-labelledby="theme-filter-label" data-theme-buttons></div>
+    <p class="theme-filter__status" role="status" aria-live="polite"
+       aria-atomic="true" data-theme-status></p>
+  </div>
+</div>

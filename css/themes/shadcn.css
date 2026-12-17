@@ -1,0 +1,29 @@
+/* ============================================================
+   1. SHADCN — Geist / Fira Code, 12/14/16/20/24/32,
+   tokens #000 #111827 #16A34A #FFFFFF, spacing 4/8/12/16/24/32
+   ============================================================ */
+.sd{font-family:'Geist',system-ui,sans-serif;background:#FFFFFF;color:#111827;padding:72px 32px;margin-top:28px}
+.sd *{box-sizing:border-box}
+.sd .wrap{max-width:1180px;margin:0 auto}
+.sd .eyebrow{font-family:'Fira Code',monospace;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:#6b7280;margin:0 0 16px}
+.sd h3{font-family:'Geist',sans-serif;font-size:32px;line-height:40px;font-weight:600;
+  letter-spacing:-.02em;margin:0 0 16px;max-width:20ch;color:#000}
+.sd .sub{font-size:16px;line-height:24px;color:#4b5563;margin:0 0 32px;max-width:56ch}
+.sd .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sd .btn{display:inline-flex;align-items:center;height:32px;padding:0 16px;
+  border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;
+  border:1px solid transparent;transition:background .12s,border-color .12s}
+.sd .btn-p{background:#000;color:#fff}
+.sd .btn-p:hover{background:#111827}
+.sd .btn-p:focus-visible{outline:2px solid #000;outline-offset:2px}
+.sd .btn-s{background:#fff;color:#111827;border-color:#d1d5db}
+.sd .btn-s:hover{background:#f9fafb}
+.sd .btn-s:focus-visible{outline:2px solid #000;outline-offset:2px}
+.sd .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px;
+  padding-top:24px;border-top:1px solid #e5e7eb}
+.sd .stat .n{font-size:20px;font-weight:600;color:#000;letter-spacing:-.01em}
+.sd .stat .l{font-size:12px;color:#6b7280;margin-top:4px}
+.sd .ok{color:#16A34A}
+
+@media(max-width:860px){.sd .stats{grid-template-columns:repeat(2,1fr)}}

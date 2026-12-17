@@ -1,0 +1,310 @@
+/* ============================================================
+   2. GLASSMORPHISM — Plus Jakarta Sans / JetBrains Mono,
+   tokens #1856FF #3A344E #07CA6B #141414, bento, liquid glass
+
+   Contrast notes (WCAG 2.2 AA, worst case = glass over the
+   strongest blue field spot, white .78 over #94B0FF ≈ #E7EEFF):
+     #141414 on glass        15.9:1   (body / headings / buttons)
+     #3A344E on glass        10.2:1   (sub, stat labels)
+     #0F3FD6 on glass         6.7:1   (eyebrow — primary-ink shade)
+     #FFF on #1856FF          5.5:1   (primary button, weakest stop)
+     #FFF on #0F42D6          7.6:1   (primary button hover)
+     #056B39 on glass         5.7:1   (healthy text — success-ink shade)
+   Pure #07CA6B as text is 2.2:1 on white, so it is kept only for
+   the decorative status dot / gradients; text uses #056B39.
+   Pure #1856FF as small text drops to ~4.7:1 over the blue spot,
+   so the eyebrow uses the darker primary-ink #0F3FD6.
+   ============================================================ */
+.gm{
+  --gm-primary:#1856FF;
+  --gm-primary-ink:#0F3FD6;
+  --gm-primary-deep:#0F42D6;
+  --gm-secondary:#3A344E;
+  --gm-success:#07CA6B;
+  --gm-success-ink:#056B39;
+  --gm-text:#141414;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  color:var(--gm-text);
+  padding:72px 32px;
+  margin-top:28px;
+  position:relative;
+  overflow:hidden;
+  background:#EEF2FF;
+}
+/* the colour field the glass sits on — soft radial pools, a top
+   light falloff, and a faint cool settle at the base */
+.gm::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 52% at 14% 18%,rgba(24,86,255,.44),transparent 70%),
+    radial-gradient(36% 44% at 82% 14%,rgba(7,202,107,.34),transparent 70%),
+    radial-gradient(52% 58% at 64% 96%,rgba(58,52,78,.30),transparent 72%),
+    radial-gradient(34% 40% at 8% 86%,rgba(232,149,88,.30),transparent 70%),
+    linear-gradient(180deg,#EEF2FF 0%,#E7ECFF 58%,#DEE6FB 100%);
+}
+.gm::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 34%,rgba(58,52,78,.05) 100%);
+}
+.gm .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+
+/* ── hero panel: layered translucency + a gradient border that
+      is luminous on the lit edges and falls off in shadow ── */
+.gm .panel{
+  position:relative; isolation:isolate; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(170px,22%,240px);
+  align-items:center; gap:36px;
+  padding:clamp(28px,4vw,44px);
+  border-radius:24px;
+  background:linear-gradient(135deg,
+    rgba(255,255,255,.88) 0%,
+    rgba(255,255,255,.76) 46%,
+    rgba(255,255,255,.82) 100%);
+  backdrop-filter:blur(24px) saturate(170%);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:
+    0 28px 56px -20px rgba(24,86,255,.34),
+    0 8px 24px -8px rgba(58,52,78,.16),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(58,52,78,.07);
+}
+/* luminous gradient border, masked to the 1px frame only */
+.gm .panel::before{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1px;
+  pointer-events:none;
+  background:linear-gradient(135deg,
+    rgba(255,255,255,.98) 0%,
+    rgba(255,255,255,.30) 36%,
+    rgba(24,86,255,.38) 68%,
+    rgba(7,202,107,.34) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+          mask-composite:exclude;
+}
+/* diagonal sheen, kept under the copy */
+.gm .panel::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 48%,transparent 64%);
+}
+.gm .panel-copy{position:relative;z-index:1;min-width:0}
+
+/* decorative liquid-glass orb — the depth cue on the right */
+.gm .orb{
+  position:relative;z-index:1;justify-self:center;
+  width:100%;max-width:232px;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,255,255,.16) 44%,transparent 72%),
+    radial-gradient(circle at 72% 80%,rgba(7,202,107,.48),transparent 58%),
+    radial-gradient(circle at 70% 22%,rgba(24,86,255,.52),transparent 62%),
+    rgba(255,255,255,.30);
+  backdrop-filter:blur(6px) saturate(180%);
+  -webkit-backdrop-filter:blur(6px) saturate(180%);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -20px 34px rgba(24,86,255,.20),
+    inset -14px -10px 26px rgba(7,202,107,.14),
+    0 26px 44px -18px rgba(24,86,255,.42);
+}
+.gm .orb::before{ /* inner refractive ring */
+  content:"";position:absolute;inset:19%;border-radius:50%;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 10px rgba(255,255,255,.06);
+}
+.gm .orb::after{ /* specular highlight, top-left */
+  content:"";position:absolute;top:11%;left:13%;width:44%;height:27%;
+  border-radius:50%;transform:rotate(-18deg);
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),transparent);
+  filter:blur(3px);
+}
+.gm .orb-ring{ /* offset halo ring */
+  position:absolute;inset:-20px;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 0 24px rgba(255,255,255,.25) inset;
+}
+
+/* ── type hierarchy ── */
+.gm .eyebrow{
+  display:inline-flex;align-items:center;gap:10px;margin:0;
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gm-primary-ink);
+}
+.gm .eyebrow::before{
+  content:"";width:28px;height:2px;border-radius:2px;flex:none;
+  background:linear-gradient(90deg,var(--gm-primary),var(--gm-success));
+}
+.gm h3{
+  font-size:clamp(32px,4vw,46px);line-height:1.08;font-weight:800;
+  letter-spacing:-.035em;margin:18px 0 16px;color:var(--gm-text);
+  max-width:24ch;text-wrap:balance;
+}
+.gm .sub{
+  font-size:18px;line-height:28px;font-weight:500;color:var(--gm-secondary);
+  margin:0 0 28px;max-width:58ch;
+}
+.gm .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ── buttons: explicit default / hover / active / focus-visible ── */
+.gm .btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 22px;border-radius:12px;
+  font-size:15px;font-weight:700;line-height:1;text-decoration:none;
+  cursor:pointer;border:1px solid transparent;
+  transition:transform .18s ease,background-color .18s ease,
+             border-color .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.gm .btn-p{
+  background:linear-gradient(135deg,var(--gm-primary),var(--gm-primary-deep));
+  color:#fff;
+  box-shadow:
+    0 12px 26px -10px rgba(24,86,255,.60),
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -1px 0 rgba(11,47,158,.35);
+}
+.gm .btn-p:hover{
+  background:linear-gradient(135deg,#1247E6,#0B36B4);
+  transform:translateY(-1px);
+  box-shadow:
+    0 18px 32px -12px rgba(24,86,255,.64),
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -1px 0 rgba(11,47,158,.35);
+}
+.gm .btn-p:active{
+  transform:translateY(1px);
+  box-shadow:
+    0 6px 14px -8px rgba(24,86,255,.55),
+    inset 0 1px 0 rgba(255,255,255,.30);
+}
+.gm .btn-s{
+  background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.80));
+  color:var(--gm-text);
+  border-color:rgba(58,52,78,.34);
+  backdrop-filter:blur(12px) saturate(160%);
+  -webkit-backdrop-filter:blur(12px) saturate(160%);
+  box-shadow:
+    0 8px 18px -10px rgba(58,52,78,.28),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.gm .btn-s:hover{
+  background:linear-gradient(180deg,rgba(255,255,255,.99),rgba(255,255,255,.90));
+  color:var(--gm-primary-ink);
+  border-color:rgba(15,63,214,.48);
+  transform:translateY(-1px);
+  box-shadow:
+    0 14px 24px -12px rgba(24,86,255,.34),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+.gm .btn-s:active{transform:translateY(1px)}
+.gm .btn:focus-visible{
+  outline:3px solid var(--gm-primary-ink);outline-offset:3px;
+  box-shadow:0 0 0 6px rgba(24,86,255,.20);
+}
+
+/* ── bento: wide tests card, then deps + duration ── */
+.gm .bento{
+  display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:16px;margin-top:16px;
+}
+.gm .card{
+  position:relative;display:flex;flex-direction:column;
+  min-height:148px;padding:26px;border-radius:20px;
+  background:linear-gradient(150deg,
+    rgba(255,255,255,.86) 0%,
+    rgba(255,255,255,.68) 55%,
+    rgba(255,255,255,.78) 100%);
+  backdrop-filter:blur(20px) saturate(165%);
+  -webkit-backdrop-filter:blur(20px) saturate(165%);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:
+    0 18px 36px -18px rgba(58,52,78,.26),
+    0 4px 12px -6px rgba(24,86,255,.14),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(58,52,78,.05);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.gm .card::before{ /* lit top edge, falls off to the right */
+  content:"";position:absolute;top:0;left:24px;right:24px;height:2px;
+  border-radius:0 0 2px 2px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.15));
+}
+.gm .card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(255,255,255,1);
+  box-shadow:
+    0 26px 44px -18px rgba(24,86,255,.34),
+    0 8px 20px -10px rgba(58,52,78,.20),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(58,52,78,.05);
+}
+.gm .card--wide{
+  background:linear-gradient(140deg,
+    rgba(219,231,255,.72) 0%,
+    rgba(255,255,255,.74) 52%,
+    rgba(255,255,255,.84) 100%);
+}
+.gm .card--metric{
+  background:linear-gradient(150deg,
+    rgba(255,255,255,.86) 0%,
+    rgba(255,255,255,.68) 56%,
+    rgba(220,251,239,.66) 100%);
+}
+.gm .card .n{
+  font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.03em;
+  color:var(--gm-text);font-variant-numeric:tabular-nums;
+}
+.gm .card--wide .n{font-size:42px}
+.gm .card .l{
+  font-size:13px;line-height:20px;font-weight:600;
+  color:var(--gm-secondary);margin-top:8px;
+}
+/* healthy pill pinned to the foot of the wide card */
+.gm .live{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:8px;
+  margin-top:auto;padding:7px 12px 7px 11px;border-radius:999px;
+  background:rgba(7,202,107,.12);
+  border:1px solid rgba(5,107,57,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  letter-spacing:.02em;color:var(--gm-success-ink);
+}
+.gm .live i{ /* decorative dot — the token green lives here, not in text */
+  width:8px;height:8px;border-radius:50%;flex:none;
+  background:var(--gm-success);
+  box-shadow:0 0 0 4px rgba(7,202,107,.22),inset 0 1px 1px rgba(255,255,255,.7);
+}
+.gm .track{
+  height:6px;border-radius:3px;margin-top:16px;overflow:hidden;
+  background:rgba(58,52,78,.16);
+  box-shadow:inset 0 1px 2px rgba(58,52,78,.18);
+}
+.gm .track i{
+  display:block;height:100%;width:72%;border-radius:3px;
+  background:linear-gradient(90deg,var(--gm-primary),var(--gm-success));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+/* ── responsive ── */
+@media(max-width:980px){
+  .gm .panel{grid-template-columns:minmax(0,1fr) 168px;gap:28px}
+  .gm .bento{grid-template-columns:1fr 1fr}
+  .gm .card--wide{grid-column:span 2}
+}
+@media(max-width:760px){
+  .gm{padding:56px 20px}
+  .gm .panel{grid-template-columns:1fr}
+  .gm .orb{max-width:148px;margin-top:4px}
+}
+@media(max-width:600px){
+  .gm .bento{grid-template-columns:1fr}
+  .gm .card--wide{grid-column:span 1}
+  .gm .card{min-height:0}
+  .gm .row{gap:10px}
+  .gm .btn{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .gm .btn,.gm .card{transition:none}
+  .gm .btn-p:hover,.gm .btn-s:hover,.gm .btn-p:active,.gm .btn-s:active,
+  .gm .card:hover{transform:none}
+}
